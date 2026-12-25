@@ -1,73 +1,25 @@
-<h1 align="center">DevLog</h1>
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white" alt="Python 3.14">
-  <img src="https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white" alt="Django 5.2">
-  <img src="https://img.shields.io/badge/DRF-REST_API-A30000?logo=django&logoColor=white" alt="Django REST Framework">
-  <img src="https://img.shields.io/badge/SQLite-dev_|_PostgreSQL_ready-003B57?logo=sqlite&logoColor=white" alt="Database">
-</p>
-<p align="center">
-  A developer blog documenting the full build cycle of a Django web application - terminal-style UI, REST API, two-factor authentication, newsletter, RSS, and comment moderation.
-</p>
+# DevLog
 
----
+Developer blog in Django. Its posts describe how the blog itself was built, from the first models to two-factor login and the REST API.
 
-## Table of Contents
+## What it does
 
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-- [Testing](#testing)
-- [Documentation](#documentation)
+- Posts in Markdown with a live preview and tags, plus an RSS feed
+- Threaded comments that wait for approval by the author
+- Two-factor login with an authenticator app
+- Newsletter with subscription management
+- REST API with token authorization
+- Author panel with an audit log
 
----
+Login attempts are limited, HTML from users is cleaned with `bleach`, and pages send a Content Security Policy. The details are in [docs/03-security.md](docs/03-security.md).
 
-## Overview
+## Built with
 
-DevLog is a full-featured Django blog built as a live record of its own development. Every layer of the stack is documented incrementally - from initial setup and data models through security hardening, REST API design, and frontend components. The UI uses a custom terminal dark theme with JetBrains Mono, no CSS framework.
+Python 3.14, Django 5.2, Django REST Framework, pyotp, django-axes, pytest. SQLite in development, ready for PostgreSQL. The interface is plain CSS and JavaScript.
 
----
+## Run it locally
 
-## Features
-
-- **REST API** - DRF-powered endpoints with token authorization; full curl reference in [`docs/04-api.md`](docs/04-api.md)
-- **Two-factor authentication** - TOTP-based 2FA via `pyotp`; QR code enrollment flow built into the account panel
-- **Brute-force & rate limiting** - `django-axes` lockout policy + `django-ratelimit` on sensitive views
-- **Newsletter** - subscription management and broadcast from the author panel
-- **RSS feed** - auto-generated feed for all published posts
-- **Comment system** - threaded comments with author moderation queue
-- **Author panel** - post management, comment moderation, newsletter dispatch, audit log
-- **Security** - XSS sanitization via `bleach`, CSRF enforcement, Content Security Policy headers, full audit log
-- **Dark / light mode** - system-aware theme toggle persisted in `localStorage`
-- **Markdown editor** - `django-markdownx` with live preview; tags via `django-taggit`
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Language | Python 3.14 |
-| Framework | Django 5.2 |
-| API | Django REST Framework |
-| Database | SQLite (development) · PostgreSQL-ready |
-| Content | django-markdownx, django-taggit |
-| Auth / 2FA | Django auth + pyotp (TOTP) |
-| Security | django-axes, django-ratelimit, bleach |
-| Frontend | Custom terminal CSS, JetBrains Mono, Vanilla JS |
-| Testing | pytest, pytest-django |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.14
-- `pip` and `venv`
-- SMTP credentials for email features (newsletter, 2FA backup codes)
-
-### Installation
+You need Python 3.14. The newsletter and backup codes also need an SMTP account.
 
 ```bash
 git clone https://github.com/konradxmalinowski/django-blog.git
@@ -82,7 +34,7 @@ cp .env.example .env
 # Fill in SECRET_KEY, SUPERUSER_*, and EMAIL_* in .env
 ```
 
-### Run
+Then:
 
 ```bash
 DJANGO_SETTINGS_MODULE=devlog.settings.local python manage.py migrate
@@ -97,17 +49,11 @@ DJANGO_SETTINGS_MODULE=devlog.settings.local python manage.py runserver
 | `http://127.0.0.1:8000/admin` | Django admin |
 | `http://127.0.0.1:8000/api/` | REST API root |
 
-Full setup reference (env vars, backups, logging): [`docs/01-setup.md`](docs/01-setup.md)
-
----
-
-## Testing
+Tests:
 
 ```bash
-DJANGO_SETTINGS_MODULE=devlog.settings.local venv/bin/pytest -v
+DJANGO_SETTINGS_MODULE=devlog.settings.local venv/bin/pytest
 ```
-
----
 
 ## Documentation
 
@@ -119,7 +65,6 @@ DJANGO_SETTINGS_MODULE=devlog.settings.local venv/bin/pytest -v
 | [`docs/04-api.md`](docs/04-api.md) | REST API - endpoints, authorization, curl examples |
 | [`docs/05-frontend.md`](docs/05-frontend.md) | CSS design system, JS, dark/light mode, components |
 | [`docs/06-features.md`](docs/06-features.md) | Comments, 2FA, newsletter, author panel, moderation |
-
 
 ## License
 
