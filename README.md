@@ -70,8 +70,8 @@ DevLog is a full-featured Django blog built as a live record of its own developm
 ### Installation
 
 ```bash
-git clone <repo-url>
-cd DjangoProject
+git clone https://github.com/konradxmalinowski/django-blog.git
+cd django-blog
 
 python3.14 -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
@@ -119,3 +119,8 @@ DJANGO_SETTINGS_MODULE=devlog.settings.local venv/bin/pytest -v
 | [`docs/04-api.md`](docs/04-api.md) | REST API - endpoints, authorization, curl examples |
 | [`docs/05-frontend.md`](docs/05-frontend.md) | CSS design system, JS, dark/light mode, components |
 | [`docs/06-features.md`](docs/06-features.md) | Comments, 2FA, newsletter, author panel, moderation |
+
+
+## License
+
+[MIT](LICENSE)

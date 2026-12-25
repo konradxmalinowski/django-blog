@@ -98,7 +98,7 @@ W sekcji **Environment** formularza Web Service (lub po utworzeniu: Settings →
    - `python manage.py migrate` *(tworzy tabele + superusera + przykładowe posty)*
 4. Po sukcesie serwis dostanie status **Live** i URL `https://devlog.onrender.com`
 
-**Spodziewany czas pierwszego deployu**: 3–6 minut.
+**Spodziewany czas pierwszego deployu**: 3-6 minut.
 
 ---
 

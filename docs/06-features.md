@@ -40,7 +40,7 @@ Po wysłaniu - PRG redirect (zapobiega duplikatom przy odświeżeniu). Komentarz
 
 ### Reakcje i zakładki
 
-- **Reakcja** (lajk): przycisk `[♥ N]` - AJAX POST na `/posts/<id>/react/`
+- **Reakcja** (lajk): przycisk `[N]` - AJAX POST na `/posts/<id>/react/`
 - **Zakładka**: przycisk `[⊙ bookmark]` - AJAX POST na `/posts/<id>/bookmark/`
 - Lista zakładek: `/bookmarks/` (wymaga logowania)
 
